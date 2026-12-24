@@ -1,5 +1,25 @@
 # spendbrake
 
+**Stops an AI agent before it overspends, publishes without approval, or gets stuck in a loop.**
+
+I once shipped a daily spending limit that never worked, and I didn't notice for months. Nothing recorded the
+spending, so the limit could never be reached. These six checks are the corrected version: each one can actually stop
+something.
+
+| If an AI agent tries to... | This check steps in |
+|---|---|
+| spend past its limit | Budget |
+| start several calls that together break the limit | Reservation |
+| publish without a person's OK | Approval |
+| publish without a required disclosure | Disclosure |
+| keep something live after it's flagged | Retraction |
+| repeat itself without end | Loop breaker |
+
+Budget, approval, disclosure and retraction came from a system I've run since early 2026. Reservation and the loop
+breaker are newer and have not run in production.
+
+---
+
 Gates for running LLM agents in production without hoping they behave.
 
 > Formerly `agent-control-plane`. Old links redirect here. Not related to `spend-brake` (spendbrake.dev), a
